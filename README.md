@@ -123,3 +123,7 @@ systemd/manul.service  the user service
 
 For a test cat on another workspace, run `MANUL_WORKSPACE=3 manul` after
 `systemctl --user stop manul`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

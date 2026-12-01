@@ -8,6 +8,8 @@ version = "0.1.0"
 description = "A small, fat pixel Pallas cat that lives on top of your Hyprland windows"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Ameyo Das" }]
 keywords = ["hyprland", "wayland", "desktop-pet", "gtk4", "layer-shell"]
 classifiers = [
