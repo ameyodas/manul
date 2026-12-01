@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manul"
+version = "0.1.0"
+description = "A small, fat pixel Pallas cat that lives on top of your Hyprland windows"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Ameyo Das" }]
+keywords = ["hyprland", "wayland", "desktop-pet", "gtk4", "layer-shell"]
+classifiers = [
+    "Environment :: X11 Applications :: GTK",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Desktop Environment",
+]
+# GTK, gtk4-layer-shell and PyGObject come from the system (pacman), not from PyPI:
+# with pipx, install with --system-site-packages.
+dependencies = []
+
+[project.scripts]
+manul = "manul.cli:main"
+manul-settings = "manul.cli:settings_main"
+
+[project.urls]
+Homepage = "https://github.com/ameyodas/manul"
+
+[tool.setuptools.packages.find]
+where = ["src"]

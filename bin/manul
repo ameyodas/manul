@@ -1,0 +1,9 @@
+#!/usr/bin/python3
+"""Run manul straight from this checkout (install.sh links this into ~/.local/bin)."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "src"))
+from manul.cli import main as run  # noqa: E402
+
+sys.exit(run())
