@@ -1,5 +1,7 @@
 # manul
 
+![The cat's poses, classic and winter coat](docs/sprites.png)
+
 A small, fat pixel Pallas cat (a manul) that lives on top of your Hyprland windows.
 
 It walks along the top edges of your windows, hops between them, and falls when its window closes.
