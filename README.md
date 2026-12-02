@@ -25,7 +25,8 @@ moods drive it: sleepiness and happiness. A sleepy cat loafs more; a happy one w
   and looks drowsy on low battery.
 - **Treats and tricks.** It eats treats you drop for it, plays chase with the pointer, and does
   tricks on command.
-- **Staying out of the way.** It hides behind fullscreen apps and while the screen is shared.
+- **Staying out of the way.** It hides behind fullscreen apps, and optionally during quiet hours, calls,
+  or while the screen is shared or recorded (all in its settings).
   Optionally it also hides during quiet hours and calls.
 - **Settings.** Right-click it for its settings window. It has:
   - a live preview and moods;

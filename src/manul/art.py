@@ -20,7 +20,7 @@ DEFAULTS = {
     "name": "", "workspaces": [5], "follow": False, "monitor": "", "stay_off_bar": False, "floor": True,
     "ignored": [], "energy": 0.5, "walk_speed": 26, "sleep_after": 90, "night_from": 23, "night_to": 6,
     "react_notifications": True, "react_music": True, "react_pointer": True, "react_battery": True,
-    "quiet": False, "quiet_from": 9, "quiet_to": 18, "hide_in_calls": False,
+    "quiet": False, "quiet_from": 9, "quiet_to": 18, "hide_in_calls": False, "hide_in_screencast": False,
     "size": 2, "coat": "classic", "collar": False, "hat": "seasonal",
     "weather": True, "weather_place": "", "hunting": True, "hover_card": True,
 }

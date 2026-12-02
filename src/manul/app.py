@@ -21,8 +21,8 @@ pounces, and usually misses (then washes its face as if nothing happened). With 
 (Open-Meteo, every 30 min, for the place in settings or your timezone's city) it puffs up when it's cold, heads under a window when it rains or snows, and
 flops flat with its tongue out when it's hot.
 
-Hidden in fullscreen apps (it sits on the "top" layer, under fullscreen windows), while the screen
-is shared or recorded, and optionally in quiet hours or during calls. Runs as manul.service (see the README).
+Hidden in fullscreen apps (it sits on the "top" layer, under fullscreen windows), and optionally
+in quiet hours, during calls or while the screen is shared or recorded. Runs as manul.service (see the README).
 
 Files: settings ~/.config/manul/settings.json (written by the settings window, read live),
 stats and diary ~/.local/state/manul/stats.json. The art is in art.py.
@@ -279,6 +279,7 @@ class Manul(Gtk.Application):
         self.mon_name = None
         self.ws_id = None
         self.hidden_by = set()           # fullscreen, screencast, away, moving, snooze, quiet, call
+        self.casting = False             # the screen is being shared or recorded (Hyprland's screencast event)
         self.snooze_until = 0.0
         self.expr, self.expr_until = None, 0.0
         self.blink_at = time.monotonic() + 3
@@ -1453,6 +1454,7 @@ class Manul(Gtk.Application):
             relaunch()
         self.set_look()
         self.shown = self.region_key = None
+        self.set_hidden("screencast", self.casting and bool(self.cfg["hide_in_screencast"]))
         self.check_hours()
         self.refresh()
         if (self.cfg["weather"], self.cfg["weather_place"]) != (old["weather"], old["weather_place"]):
@@ -1865,7 +1867,8 @@ class Manul(Gtk.Application):
             return
         ev, _, data = line.partition(">>")
         if ev == "screencast":
-            self.set_hidden("screencast", data.startswith("1"))
+            self.casting = data.startswith("1")
+            self.set_hidden("screencast", self.casting and bool(self.cfg["hide_in_screencast"]))
         elif ev in ("workspacev2", "focusedmonv2", "moveworkspacev2", "monitoraddedv2", "monitorremovedv2"):
             self.refresh()
         elif ev in ("openwindow", "closewindow", "movewindowv2", "changefloatingmode", "fullscreen",

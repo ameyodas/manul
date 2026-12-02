@@ -508,6 +508,8 @@ class Window(Gtk.ApplicationWindow):
         self.row(card, "Quiet hours", "hidden during these hours", self.switch("quiet"))
         self.row(card, "Quiet from", None, self.hours("quiet_from", "quiet_to"))
         self.row(card, "Hide during calls", "while an app uses the microphone (Hex dictation doesn't count)", self.switch("hide_in_calls"))
+        self.row(card, "Hide while screen sharing", "while the screen is streamed or recorded (Discord, OBS, …)",
+                 self.switch("hide_in_screencast"))
         return p
 
     def page_look(self):
