@@ -84,6 +84,7 @@ def palette(look):
             pal[k] = tuple(round(a * 0.8 + b * 0.2) for a, b in zip(pal[k], accent))
     if accent:
         pal["c"] = accent
+    pal["%"] = tuple((a + b) // 2 for a, b in zip(pal["g"], pal["o"]))   # soft chin corners
     return pal
 
 
@@ -123,7 +124,7 @@ HEAD = [                    # 12 x 10: boxy, flat chin, small low ears, spotted 
     "gdgwwnnwwgdg",
     "MMMMMMMMMMMM",
     "glwwwwwwwwlg",
-    "gllllllllllg",
+    "%llllllllll%",         # % = the two chin corners, softened (palette: fur blended into the outline)
 ]
 EYES = {                    # brow row, eye row 1, eye row 2 (eyes at columns 2-4 and 7-9)
     "open":    ("gggggddggggg", "ggyskggyskgg", "ggykkggykkgg"),
@@ -156,7 +157,7 @@ TAIL_WRAP = ["ggdggdggdggdkk.", "ggdggdggdggdkkk", ".gdggdggdggdkk."]   # asleep
 LEG = ["gg", "ll"]
 PAW_UP = [".oo.", "ollo", "ollo", "oggo", "oggo", "oggo"]                # grooming paw, with its own outline
 HAT = ["........ww", "......hhww", "....hhhhh.", "..hhhhhhh.", ".wwwwwwww."]   # Santa hat
-COLLAR = "gccccqqccccg"     # replaces the head's bottom row
+COLLAR = "%ccccqqcccc%"     # replaces the head's bottom row
 FISH = ["..ffff.f", ".fkfffff", ".fFFFFff", "..ffff.f"]                      # the treat
 GLYPHS = {
     "z": ["wwww", "..ww", "ww..", "wwww"], "Z": ["wwwww", "...w.", "..w..", ".w...", "wwwww"],
