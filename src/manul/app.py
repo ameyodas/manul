@@ -188,7 +188,8 @@ def platforms(clients, mon, cfg, cat_w, cat_h):
     ws = {mon["activeWorkspace"]["id"], mon.get("specialWorkspace", {}).get("id", 0)} - {0}
     ignored = set(cfg["ignored"])
     wins = [c for c in clients if c.get("mapped") and not c.get("hidden")
-            and c["workspace"]["id"] in ws and not IGNORE.match(c.get("class") or "")
+            and (c.get("workspace") or {}).get("id") in ws   # a closing window can lack its workspace id
+            and not IGNORE.match(c.get("class") or "")
             and c["size"][0] >= 80]
     if any(c.get("fullscreen") == 2 for c in wins):
         return None                                    # a real fullscreen window: hide
