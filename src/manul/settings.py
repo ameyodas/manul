@@ -453,7 +453,7 @@ class Window(Gtk.ApplicationWindow):
         tagrow.append(self.tags)
         card.append(tagrow)
         classes = sorted({c.get("class") for c in json.loads(sh("hyprctl clients -j") or "[]")
-                          if c.get("class") and not c["class"].startswith("dev.ameyo.")})
+                          if c.get("class") and not c["class"].startswith(("dev.ameyo.", "dev.steppe."))})
         add = Gtk.Box(spacing=8)
         self.add_dd = Gtk.DropDown.new_from_strings(classes or ["(no windows open)"])
         add.append(self.add_dd)
